@@ -913,4 +913,58 @@ const p=document.querySelector('.portrait-frame');if(p){p.addEventListener('poin
 // Highlight navigation with elegant scroll state using the dock already present.
 })();
 </script>
+
+<style id="apple-stripe-paypal-experience-layer">
+/* A focused design system: confident type, clear actions, quiet depth, consistent feedback */
+:root{--surface-1:rgba(14,18,27,.82);--surface-2:rgba(255,255,255,.035);--stroke:rgba(220,232,255,.14);--ink:#f4f6fb;--subtle:#aab4c4;--accent:#c5d8fa;--accent-2:#a8eee2;--ease-premium:cubic-bezier(.2,.75,.2,1)}
+body{background:#03050a!important;color:var(--ink)!important}
+body:after{background:radial-gradient(ellipse at 14% 15%,rgba(94,155,255,.075),transparent 34%),radial-gradient(ellipse at 84% 24%,rgba(160,130,255,.065),transparent 36%),radial-gradient(ellipse at 52% 88%,rgba(110,220,205,.04),transparent 38%)!important}
+/* Better scan hierarchy */
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:36px}
+.sectiondesc,.hero-p,.aboutcopy,.why-card p{max-width:62ch;line-height:1.85!important}
+.kicker{color:#b9c9e2!important;letter-spacing:.2em!important}
+.kicker:before{background:linear-gradient(90deg,#dbe7ff,#a6eee2)!important}
+/* Refined hero stage: subtle product-like information panel */
+#heroSignal{position:absolute;right:-4%;bottom:8%;z-index:5;width:min(248px,62%);padding:17px 18px;border:1px solid rgba(220,232,255,.2);background:linear-gradient(145deg,rgba(20,26,39,.86),rgba(5,8,14,.86));backdrop-filter:blur(22px) saturate(130%);box-shadow:0 22px 65px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.07);border-radius:9px;transform:translateY(0);animation:signalFloat 7s ease-in-out infinite}
+#heroSignal .signal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#91a0b6;font:8px 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase}
+#heroSignal .signal-live{display:inline-flex;align-items:center;gap:6px;color:#b9eee0}
+#heroSignal .signal-live:before{content:"";width:5px;height:5px;border-radius:50%;background:#9be7d3;box-shadow:0 0 9px rgba(155,231,211,.7)}
+#heroSignal strong{display:block;margin:13px 0 5px;color:#f2f5fb;font-size:15px;letter-spacing:-.045em;font-weight:600}
+#heroSignal p{margin:0;color:#9eabbd;font-size:10px;line-height:1.65}
+#heroSignal .signal-rule{height:1px;margin:13px 0 10px;background:linear-gradient(90deg,rgba(210,230,255,.28),transparent)}
+#heroSignal .signal-bottom{display:flex;justify-content:space-between;color:#8190a5;font:8px 'DM Mono',monospace;letter-spacing:.08em}
+@keyframes signalFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* Trust through clarity: consistent button behavior and focus states */
+.btn,.contactlink,.pill{border-radius:7px!important;transition:transform .28s var(--ease-premium),background .25s,border-color .25s,box-shadow .3s!important}
+.btn:focus-visible,.contactlink:focus-visible,.pill:focus-visible,nav a:focus-visible,#nextgenDock button:focus-visible{outline:2px solid #c8dcff!important;outline-offset:4px!important}
+.btn.primary{background:linear-gradient(115deg,#e6eefb,#b9d1f4)!important;color:#09111e!important;box-shadow:0 7px 24px rgba(140,180,245,.12)!important}
+.btn.primary:hover{transform:translateY(-3px)!important;box-shadow:0 12px 34px rgba(140,180,245,.2)!important}
+.btn.secondary{background:rgba(255,255,255,.025)!important;border-color:rgba(220,232,255,.2)!important}
+/* Stripe-inspired technical geometry, without decorative overload */
+.tile,.why-card,.resource-card,.achievement,.leadership-card,.dossier-visual{position:relative;overflow:hidden;border:1px solid var(--stroke)!important;background:linear-gradient(145deg,rgba(16,21,31,.88),rgba(5,7,12,.94))!important;box-shadow:0 12px 42px rgba(0,0,0,.13)!important;transition:transform .35s var(--ease-premium),border-color .3s,box-shadow .35s!important}
+.tile:before,.why-card:before,.resource-card:before,.achievement:before,.leadership-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(340px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(166,202,255,.105),transparent 66%);transition:opacity .3s}
+.tile:hover:before,.why-card:hover:before,.resource-card:hover:before,.achievement:hover:before,.leadership-card:hover:before{opacity:1}
+.tile:hover,.why-card:hover,.resource-card:hover,.achievement:hover,.leadership-card:hover{border-color:rgba(205,225,255,.3)!important;box-shadow:0 24px 70px rgba(0,0,0,.28)!important}
+/* PayPal-inspired motion language: small, direct, tactile */
+.btn:active,.contactlink:active,.pill:active{transform:translateY(1px) scale(.985)!important}
+#progress{height:2px!important;background:linear-gradient(90deg,#dce8ff,#9ce9dd,#c6b7ff)!important;box-shadow:0 0 12px rgba(180,210,255,.28)!important}
+/* Readable footer CTA */
+#contact .contactbox{border:1px solid rgba(220,232,255,.19)!important;background:radial-gradient(ellipse at 90% 0%,rgba(130,165,230,.13),transparent 45%),linear-gradient(145deg,#111723,#05070c)!important}
+#contact .contactbox .kicker{color:#c5d5ee!important}
+#contact .contactrow p{color:#b5c0d0!important}
+@media(max-width:780px){#heroSignal{right:0;bottom:3%;width:min(220px,70%);padding:13px 14px}#heroSignal strong{font-size:13px}.sectionhead{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){#heroSignal{animation:none!important}.tile,.why-card,.resource-card,.achievement,.leadership-card,.btn,.contactlink{transition:none!important}}
+</style>
+<script id="apple-stripe-paypal-interaction-layer">
+(()=>{'use strict';
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Add a concise, factual snapshot to the hero without changing the original biography.
+const portrait=document.querySelector('.portrait-wrap');
+if(portrait&&!document.getElementById('heroSignal')){const panel=document.createElement('aside');panel.id='heroSignal';panel.setAttribute('aria-label','Portfolio snapshot');panel.innerHTML='<div class="signal-top"><span>PORTFOLIO / 2026</span><span class="signal-live">IN PROGRESS</span></div><strong>Curiosity into execution.</strong><p>Exploring AI, debate, creative technology and early-stage product ideas.</p><div class="signal-rule"></div><div class="signal-bottom"><span>STUDENT · BUILDER</span><span>01 / 04</span></div>';portrait.appendChild(panel)}
+// Pointer-aware light on cards; disabled for touch and reduced-motion users.
+if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.tile,.why-card,.resource-card,.achievement,.leadership-card').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');el.style.setProperty('--pointer-y',(e.clientY-r.top)+'px')},{passive:true})})}
+// Make every in-page navigation transition predictable and preserve native links.
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(!id||id==='#')return;const target=document.querySelector(id);if(!target)return;e.preventDefault();history.pushState(null,'',id);target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})})});
+})();
+</script>
 </body></html>
