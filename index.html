@@ -1070,4 +1070,93 @@ if(!reduced&&'IntersectionObserver'in window){const io=new IntersectionObserver(
 })();
 </script>
 
+
+<style id="conversion-grade-ux-layer">
+/* 2026 refinement: strong orientation, readable rhythm, intentional focus, accessible motion. */
+:root{--ux-ink:#f4f7ff;--ux-muted:#a8b5c9;--ux-line:rgba(211,226,250,.14);--ux-blue:#dce9ff;--ux-mint:#a9eadc}
+html{scroll-padding-top:88px}
+body{color:var(--ux-ink)}
+.wrap{width:min(1240px,calc(100% - 64px))}
+nav{position:sticky;top:0;z-index:75;height:76px;background:linear-gradient(180deg,rgba(4,6,11,.94),rgba(4,6,11,.76));backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);border-bottom:1px solid rgba(220,232,255,.12);margin-inline:calc((min(1240px,100vw - 64px) - 100vw)/2);padding-inline:max(32px,calc((100vw - 1240px)/2))}
+nav .brand{font-size:11px;letter-spacing:.13em}
+.links{gap:clamp(12px,1.8vw,25px)}
+.links a{transition:color .2s ease,opacity .2s ease}
+.links a[aria-current="location"]{color:#f3f7ff;position:relative}
+.links a[aria-current="location"]:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:linear-gradient(90deg,#dce9ff,#a9eadc);border-radius:2px}
+.links .pill{padding:11px 16px;background:rgba(255,255,255,.045);border-color:rgba(220,232,255,.2)}
+.hero{min-height:min(790px,calc(100svh - 76px));padding-block:clamp(72px,9vw,125px);gap:clamp(45px,8vw,112px)}
+.hero-copy{max-width:610px}
+.kicker{font-size:9px;letter-spacing:.2em}
+h1{font-size:clamp(68px,9.4vw,128px);line-height:.84;letter-spacing:-.105em;margin:28px 0}
+.hero-p{font-size:clamp(14px,1.25vw,16px);line-height:1.9;color:#b7c3d5;max-width:48ch}
+.hero-p b{color:#f2f6ff;font-weight:700}
+.actions{gap:12px;margin-top:30px}
+.btn{min-height:48px;padding:15px 19px;font-size:9px;letter-spacing:.12em}
+.btn.primary{background:linear-gradient(110deg,#e7efff,#b8d2f5)!important}
+.btn.secondary{border-color:rgba(220,232,255,.23)!important}
+.smallnote{font-size:9px;letter-spacing:.14em;color:#8796ad}
+.portrait-wrap{max-width:540px}
+.portrait-frame{border-radius:5px!important;box-shadow:0 34px 100px rgba(0,0,0,.52),0 0 0 1px rgba(225,237,255,.05)}
+#heroSignal{border-radius:7px!important}
+.ux-focusline{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:21px 0 22px;border-block:1px solid var(--ux-line);margin-top:0}
+.ux-focusline .ux-label{font:9px 'DM Mono',monospace;letter-spacing:.17em;text-transform:uppercase;color:#9fb6d5;white-space:nowrap}
+.ux-focusline .ux-topics{display:flex;flex-wrap:wrap;gap:8px}
+.ux-focusline .ux-topic{font-size:10px;color:#c4cfdf;padding:8px 11px;border:1px solid rgba(220,232,255,.13);border-radius:4px;background:rgba(255,255,255,.025)}
+.ux-focusline .ux-note{font:9px 'DM Mono',monospace;color:#8392a8;text-align:right;letter-spacing:.06em}
+.section{padding-block:clamp(88px,10vw,145px)}
+.sectionhead{margin-bottom:42px}
+.sectionhead h2{letter-spacing:-.085em}
+.sectiondesc{font-size:13px;color:#aab7ca;line-height:1.9}
+.tile,.why-card,.achievement,.resource-card,.leadership-card{border-radius:7px!important}
+.tile{padding:clamp(22px,3vw,34px)!important}
+.tile h3{letter-spacing:-.055em}
+.tile p,.eventdesc,.achievement small{color:#aab6c8;line-height:1.85}
+.achievement{padding:22px!important}
+.achievement .value{font-variant-numeric:tabular-nums}
+.chip,.tag{border-radius:4px!important}
+.contactbox{border-radius:7px!important}
+#contact .contactbox h2{max-width:850px}
+footer{padding-block:30px 42px}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid #c8dcff!important;outline-offset:4px!important}
+::selection{background:#dce9ff;color:#09111e}
+@media(max-width:780px){
+ .wrap{width:calc(100% - 36px)!important}
+ nav{margin-inline:-18px!important;padding-inline:18px!important;height:68px!important}
+ .hero{min-height:unset;padding-block:66px 54px!important;gap:35px!important}
+ .ux-focusline{grid-template-columns:1fr;gap:12px;padding:17px 0}
+ .ux-focusline .ux-note{text-align:left}
+ .section{padding-block:78px!important}
+ #heroSignal{right:1%;bottom:2%}
+}
+@media(max-width:420px){
+ .hero h1{font-size:clamp(65px,18vw,84px)!important}
+ .actions .btn{flex:1;justify-content:center}
+ .ux-focusline .ux-topics{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.ux-focusline *{transition:none!important}}
+</style>
+<script id="conversion-grade-ux-interactions">
+(()=>{'use strict';
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=document.querySelector('.hero');
+if(hero&&!document.querySelector('.ux-focusline')){
+ const strip=document.createElement('div');strip.className='ux-focusline reveal';strip.setAttribute('aria-label','Current areas of exploration');
+ strip.innerHTML='<span class="ux-label">Currently exploring</span><div class="ux-topics"><span class="ux-topic">AI & product thinking</span><span class="ux-topic">Debate & rhetoric</span><span class="ux-topic">Creative technology</span><span class="ux-topic">Robotics</span></div><span class="ux-note">LEARNING BY BUILDING</span>';
+ hero.insertAdjacentElement('afterend',strip);
+}
+const navLinks=[...document.querySelectorAll('nav .links a[href^="#"]')];
+const targets=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+ const navObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(!entry.isIntersecting)return;const id='#'+entry.target.id;navLinks.forEach(a=>{if(a.getAttribute('href')===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})});
+ },{rootMargin:'-24% 0px -66% 0px',threshold:0});
+ targets.forEach(el=>navObserver.observe(el));
+ if(!reduce){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});document.querySelectorAll('.ux-focusline,.sectionhead,.tile,.achievement,.event,.why-card,.resource-card').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)})}
+}
+const progress=document.getElementById('progress');
+let ticking=false;
+const update=()=>{if(!progress)return;const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';ticking=false};
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});update();
+})();
+</script>
 </body></html>
