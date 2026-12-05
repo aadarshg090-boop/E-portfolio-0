@@ -156,8 +156,18 @@ footer{color:#a0b0c3}
 </section>
 <div class="stats reveal"><div class="stat"><div class="number">#11</div><div class="label">IDL · India ranking</div></div><div class="stat"><div class="number">#02</div><div class="label">IDL · State ranking</div></div><div class="stat"><div class="number">25+</div><div class="label">AI tools explored</div></div><div class="stat"><div class="number">3 yrs</div><div class="label">Video editing</div></div></div>
 <section class="section" id="work"><div class="sectionhead reveal"><div><div class="kicker">01 / Selected worlds</div><h2>Many interests.<br>One restless mind.</h2></div><p class="sectiondesc">Technology, argument, creativity and entrepreneurship — connecting disciplines and learning by making.</p></div>
-<div class="grid">
-<article class="tile feature reveal tilt"><div class="tiletop"><span>01 / VISION IN PROGRESS</span><span class="tag">AI · Startup</span></div><div class="art"><div class="orb"></div></div><div class="tilebody"><h3>Setyn</h3><p>A privacy-first AI infrastructure vision connecting local models, private compute, cloud intelligence and useful workflows — with control over where data goes.</p><a class="tilelink" href="#contact">Explore the vision ↗</a></div></article>
+<div class="work-discovery" aria-label="Filter selected interests">
+<div class="work-filter-copy"><span class="filter-kicker">FIND YOUR THREAD</span><span class="filter-hint">Explore by interest</span></div>
+<div class="work-filters" role="group" aria-label="Filter interests">
+<button class="work-filter is-active" type="button" data-filter="all" aria-pressed="true">All work <span>04</span></button>
+<button class="work-filter" type="button" data-filter="ai" aria-pressed="false">AI & product <span>01</span></button>
+<button class="work-filter" type="button" data-filter="debate" aria-pressed="false">Debate <span>01</span></button>
+<button class="work-filter" type="button" data-filter="creative" aria-pressed="false">Creative <span>01</span></button>
+<button class="work-filter" type="button" data-filter="tech" aria-pressed="false">Technology <span>01</span></button>
+</div>
+<div class="work-filter-status" aria-live="polite">Showing all four areas</div>
+</div>
+<div class="grid"><div class="tiletop"><span>01 / VISION IN PROGRESS</span><span class="tag">AI · Startup</span></div><div class="art"><div class="orb"></div></div><div class="tilebody"><h3>Setyn</h3><p>A privacy-first AI infrastructure vision connecting local models, private compute, cloud intelligence and useful workflows — with control over where data goes.</p><a class="tilelink" href="#contact">Explore the vision ↗</a></div></article>
 <article class="tile reveal tilt"><div class="tiletop"><span>02 / COMPETITIVE THINKING</span><span class="tag">Debate</span></div><div class="art"><div class="arttext">“Why?”</div></div><div class="tilebody"><h3>Debate & rhetoric</h3><p>Research-led arguments, framing, public speaking and thinking under pressure.</p><a class="tilelink" href="#achievements">Milestones ↗</a></div></article>
 <article class="tile reveal tilt"><div class="tiletop"><span>03 / VISUAL CRAFT</span><span class="tag">Creative technology</span></div><div class="art"><div class="arttext" style="font-size:90px">/AG_</div></div><div class="tilebody"><h3>Visual experiments</h3><p>Editing, visual storytelling, product design and AI creative tools.</p><a class="tilelink" href="#contact">Collaborate ↗</a></div></article>
 <article class="tile reveal tilt"><div class="tiletop"><span>04 / HANDS-ON LEARNING</span><span class="tag">Robotics · Tech</span></div><div class="art"><div class="arttext">⌘</div></div><div class="tilebody"><h3>Tech exploration</h3><p>Robotics, Arduino, sensors, AI models, coding tools and product experiments.</p><a class="tilelink" href="#journey">Journey ↗</a></div></article>
@@ -965,6 +975,41 @@ if(portrait&&!document.getElementById('heroSignal')){const panel=document.create
 if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.tile,.why-card,.resource-card,.achievement,.leadership-card').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');el.style.setProperty('--pointer-y',(e.clientY-r.top)+'px')},{passive:true})})}
 // Make every in-page navigation transition predictable and preserve native links.
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(!id||id==='#')return;const target=document.querySelector(id);if(!target)return;e.preventDefault();history.pushState(null,'',id);target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})})});
+})();
+</script>
+<style id="portfolio-discovery-layer">
+/* A calmer discovery layer: help visitors choose a path instead of scanning everything. */
+#work .work-discovery{margin:-4px 0 25px;padding:15px 0 17px;border-top:1px solid rgba(220,232,255,.12);border-bottom:1px solid rgba(220,232,255,.12);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
+#work .work-filter-copy{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+#work .filter-kicker{font:9px 'DM Mono',monospace;letter-spacing:.17em;color:#a9c7ef}
+#work .filter-hint{font-size:12px;color:#9ca9bb}
+#work .work-filters{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+#work .work-filter{appearance:none;border:1px solid rgba(220,232,255,.14);background:rgba(255,255,255,.025);color:#aeb9c9;border-radius:999px;padding:9px 12px;font:500 11px Manrope,system-ui;cursor:pointer;transition:background .22s,border-color .22s,color .22s,transform .22s}
+#work .work-filter span{margin-left:5px;color:#71839b;font:9px 'DM Mono',monospace}
+#work .work-filter:hover{border-color:rgba(200,220,255,.42);color:#f2f6ff;transform:translateY(-1px)}
+#work .work-filter.is-active{background:#e8f0ff;color:#101a2a;border-color:#e8f0ff;box-shadow:0 5px 20px rgba(165,195,240,.12)}
+#work .work-filter.is-active span{color:#52647c}
+#work .work-filter-status{font:9px 'DM Mono',monospace;letter-spacing:.04em;color:#8292a8;text-align:right;white-space:nowrap}
+#work .tile[hidden]{display:none!important}
+#work .tile.filter-enter{animation:workFilterIn .34s var(--ease-premium) both}
+@keyframes workFilterIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:900px){#work .work-discovery{grid-template-columns:1fr;gap:11px}#work .work-filters{justify-content:flex-start}#work .work-filter-status{text-align:left}}
+@media(max-width:520px){#work .work-filters{gap:6px}#work .work-filter{padding:8px 10px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){#work .work-filter,#work .tile.filter-enter{animation:none!important;transition:none!important}}
+</style>
+<script id="portfolio-discovery-interactions">
+(()=>{'use strict';
+const root=document.querySelector('#work .work-discovery');if(!root)return;
+const buttons=[...root.querySelectorAll('.work-filter')],cards=[...document.querySelectorAll('#work .grid .tile')],status=root.querySelector('.work-filter-status');
+const categories=['ai','debate','creative','tech'];
+cards.forEach((card,i)=>card.dataset.interest=categories[i]||'other');
+const labels={all:'Showing all four areas',ai:'Showing AI & product exploration',debate:'Showing debate & rhetoric',creative:'Showing creative work',tech:'Showing technology exploration'};
+buttons.forEach(button=>button.addEventListener('click',()=>{
+const value=button.dataset.filter;
+buttons.forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});
+cards.forEach(card=>{const show=value==='all'||card.dataset.interest===value;card.hidden=!show;if(show){card.classList.remove('filter-enter');void card.offsetWidth;card.classList.add('filter-enter')}});
+status.textContent=labels[value]||labels.all;
+}));
 })();
 </script>
 </body></html>
