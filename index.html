@@ -1330,4 +1330,16 @@ footer,footer span,footer a{color:#b6c2d3!important}
  .kicker,.filter-kicker,.proof-eyebrow,.vp-index,.tl-eyebrow,.tl-index,.label,.proof-label{color:#c4d3e8!important}
 }
 </style>
+
+<style id="mobile-menu-visibility-fix">
+@media(max-width:780px){
+ nav{position:sticky!important;top:0!important;z-index:999!important;overflow:visible!important}
+ #mobileNavToggle{position:relative!important;z-index:1002!important;visibility:visible!important;opacity:1!important;color:#f4f7ff!important}
+ nav .links{z-index:1001!important;max-height:calc(100vh - 100px);overflow-y:auto;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+ nav.mobile-open .links{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:absolute!important;left:10px!important;right:10px!important;top:calc(100% + 8px)!important}
+ nav.mobile-open .links a{visibility:visible!important;opacity:1!important;color:#f4f7ff!important;font-size:14px!important;line-height:1.4!important}
+ nav.mobile-open .links a:not(.pill){display:block!important;min-height:42px!important}
+ nav.mobile-open .links .pill{display:block!important}
+}
+</style>
 </body></html>
