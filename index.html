@@ -1278,4 +1278,56 @@ function activate(index,focus){tabs.forEach((tab,i)=>{const active=i===index;tab
 tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(index,false));tab.addEventListener('keydown',e=>{let next=index;if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(index+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(index-1+tabs.length)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();activate(next,true)})});
 })();
 </script>
+
+<style id="contrast-accessibility-pass">
+/* Contrast pass: keep the dark atmosphere, remove low-visibility text. */
+:root{color-scheme:dark;--read-primary:#f4f7ff;--read-secondary:#c1ccdc;--read-muted:#a7b4c7;--read-faint:#91a0b5;--read-border:rgba(210,225,248,.19)}
+body{color:var(--read-primary)!important}
+p,li,dd,dt,blockquote,figcaption{color:var(--read-secondary)}
+/* Hero and primary section copy */
+.hero-p,.sectiondesc,.aboutcopy,.why-card p,.tile p,.eventdesc,.achievement small,
+.lp-lede,.lp-card-desc,.contactrow p,.vp-intro p,.vp-desc,.tl-lede,.tl-panel p,
+#heroSignal p,.portrait-caption,.smallnote{color:var(--read-secondary)!important}
+.hero-p b,.section h2,.section h3,.tile h3,.lp-card-title,.contactbox h2,
+.vp-option strong,.tl-heading,.tl-panel h3{color:#f5f7fc!important}
+/* Eyebrows, metadata and supporting labels: readable but visually secondary */
+.kicker,.filter-kicker,.proof-eyebrow,.vp-kicker,.vp-index,.tl-eyebrow,
+.tl-index,.ux-focusline .ux-label,.ux-focusline .ux-note,
+.tiletop,.tag,.chip,.label,.achievement .meta,.achievement .date,
+.eventmeta,.lp-eyebrow,.lp-card-meta,.portrait-index,.portrait-caption span,
+#nextgenDock .dock-shortcut,.palette-footer,.palette-empty,
+#work .work-filter-status{color:var(--read-muted)!important}
+.proof-label,.proof-intro p,.stat .label,.number-label,.filter-hint,
+#nextgenDock button,.tl-foot,.tl-tab,.tl-tab span:first-child{color:var(--read-secondary)!important}
+/* Navigation and links */
+.links,.links a,.brand,.dock-brand{color:#dce5f3!important}
+.tilelink,.contactlink,.proof-item,.tl-foot a,.vp-arrow{color:#dce8fb!important}
+a:hover,.tilelink:hover,.tl-foot a:hover{color:#fff!important}
+/* Forms, search and private project editor */
+input,textarea,select{color:#f4f7ff!important;background-color:rgba(255,255,255,.055)!important;border-color:rgba(210,225,248,.25)!important}
+input::placeholder,textarea::placeholder{color:#a5b2c5!important;opacity:1}
+label,.lp-admin label,.lp-admin-hint,.lp-list,.lp-item{color:#c0cbdb!important}
+#nextgenPalette input{color:#f4f7ff!important}
+#nextgenPalette input::placeholder{color:#a5b2c5!important}
+#nextgenPalette .palette-item{color:#dce5f3!important}
+#nextgenPalette .palette-item small{color:#a5b2c5!important}
+/* Cards, status chips and controls */
+.work-filter{color:#c4cfdf!important}
+.work-filter span{color:#a9b8ce!important}
+.work-filter.is-active{color:#111b2b!important}
+.work-filter.is-active span{color:#52647c!important}
+.tl-tab[aria-selected="true"]{color:#fff!important}
+.tl-tab[aria-selected="true"] span:first-child{color:#dce8ff!important}
+.proof-value,.number,.value{color:#f4f7ff!important}
+.proof-value sup,.proof-plus{color:#c7d8f2!important}
+.achievement,.why-card,.resource-card,.leadership-card,.tile{color:#edf2fb}
+footer,footer span,footer a{color:#b6c2d3!important}
+::placeholder{opacity:1}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid #d9e7ff!important;outline-offset:4px!important}
+@media(prefers-contrast:more){
+ body{color:#fff!important}
+ p,li,.hero-p,.sectiondesc,.tile p,.eventdesc,.achievement small,.lp-card-desc,.contactrow p,.vp-desc,.tl-lede,.tl-panel p{color:#e1e8f3!important}
+ .kicker,.filter-kicker,.proof-eyebrow,.vp-index,.tl-eyebrow,.tl-index,.label,.proof-label{color:#c4d3e8!important}
+}
+</style>
 </body></html>
