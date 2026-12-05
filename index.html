@@ -1221,4 +1221,61 @@ footer{border-top:1px solid rgba(210,225,255,.12)}
 <script id="visitor-pathway-interactions">
 (()=>{'use strict';const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;if(fine)document.querySelectorAll('.vp-option').forEach(card=>card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true}));const nav=document.querySelector('nav');const paint=()=>{if(nav){nav.style.borderBottomColor=scrollY>24?'rgba(215,229,255,.13)':'transparent';nav.style.background=scrollY>24?'rgba(7,15,29,.9)':'rgba(7,15,29,.58)'}};addEventListener('scroll',paint,{passive:true});paint();})();
 </script>
+
+<style id="experience-ux-v2">
+:root{--signal:#b9ccff;--signal-soft:rgba(185,204,255,.12)}
+#thinking-lab{position:relative;isolation:isolate;margin:0 auto 34px;padding:clamp(28px,5vw,58px);border:1px solid rgba(195,214,255,.16);border-radius:14px;background:radial-gradient(ellipse at 82% 10%,rgba(115,145,255,.15),transparent 38%),linear-gradient(135deg,rgba(15,26,47,.96),rgba(7,12,23,.96));box-shadow:0 28px 90px rgba(0,0,0,.24);overflow:hidden}
+#thinking-lab:after{content:"";position:absolute;right:-110px;bottom:-180px;width:390px;height:390px;border:1px solid rgba(185,204,255,.11);border-radius:50%;box-shadow:0 0 0 32px rgba(185,204,255,.025),0 0 0 70px rgba(185,204,255,.018);pointer-events:none;z-index:-1}
+.tl-top{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.tl-eyebrow{font:9px 'DM Mono',monospace;letter-spacing:.19em;color:#b6c8f2;text-transform:uppercase}
+.tl-index{font:9px 'DM Mono',monospace;color:#8292ae;letter-spacing:.12em}
+.tl-heading{font-size:clamp(30px,4.7vw,54px);line-height:1;letter-spacing:-.075em;margin:25px 0 12px;color:#f3f6ff;max-width:740px}
+.tl-lede{font-size:13px;line-height:1.85;color:#aab8cf;max-width:580px;margin:0}
+.tl-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(24px,5vw,68px);margin-top:34px;align-items:stretch}
+.tl-tabs{display:grid;gap:8px;align-content:start}
+.tl-tab{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px 16px;border:1px solid rgba(207,222,255,.12);border-radius:8px;background:rgba(255,255,255,.025);color:#aab8cf;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.tl-tab:hover{transform:translateX(3px);border-color:rgba(185,204,255,.35)}
+.tl-tab[aria-selected="true"]{background:linear-gradient(110deg,rgba(185,204,255,.16),rgba(185,204,255,.045));border-color:rgba(185,204,255,.42);color:#f3f6ff;box-shadow:inset 3px 0 #b9ccff}
+.tl-tab span:first-child{font:9px 'DM Mono',monospace;color:#8fa8d9}
+.tl-tab strong{font-size:12px;font-weight:700}
+.tl-panel{min-height:226px;padding:clamp(22px,3vw,34px);border:1px solid rgba(207,222,255,.12);border-radius:10px;background:rgba(2,7,15,.34);display:flex;flex-direction:column;justify-content:space-between}
+.tl-panel[hidden]{display:none}
+.tl-panel h3{font-size:clamp(23px,3vw,32px);letter-spacing:-.055em;color:#f4f7ff;margin:0 0 12px}
+.tl-panel p{font-size:13px;line-height:1.85;color:#aab8cf;margin:0;max-width:58ch}
+.tl-foot{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:28px;padding-top:17px;border-top:1px solid rgba(207,222,255,.1);font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#8c9bb5}
+.tl-foot a{color:#dce7ff}
+.tl-foot a:hover{color:#fff}
+@media(max-width:700px){#thinking-lab{margin-bottom:12px;border-radius:10px}.tl-layout{grid-template-columns:1fr;gap:12px}.tl-tabs{grid-template-columns:1fr 1fr}.tl-tab{padding:12px 10px;gap:8px}.tl-tab strong{font-size:11px}.tl-panel{min-height:210px}.tl-foot{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.tl-tab{transition:none!important}}
+</style>
+<script id="experience-ux-v2-interactions">
+(()=>{'use strict';
+const work=document.querySelector('#work');
+if(!work||document.querySelector('#thinking-lab'))return;
+const section=document.createElement('section');
+section.id='thinking-lab';section.setAttribute('aria-labelledby','tl-heading');
+section.innerHTML=`
+ <div class="tl-top"><span class="tl-eyebrow">A SMALL WINDOW INTO MY PROCESS</span><span class="tl-index">NOT A FORMULA · A PRACTICE</span></div>
+ <h2 class="tl-heading" id="tl-heading">How I turn curiosity into something useful.</h2>
+ <p class="tl-lede">A good idea is only a starting point. I try to move from understanding a problem to testing a real response — and learning from what does not work.</p>
+ <div class="tl-layout">
+  <div class="tl-tabs" role="tablist" aria-label="Explore my working process">
+   <button class="tl-tab" id="tl-tab-1" type="button" role="tab" aria-selected="true" aria-controls="tl-panel-1" tabindex="0"><span>01</span><strong>Notice</strong></button>
+   <button class="tl-tab" id="tl-tab-2" type="button" role="tab" aria-selected="false" aria-controls="tl-panel-2" tabindex="-1"><span>02</span><strong>Question</strong></button>
+   <button class="tl-tab" id="tl-tab-3" type="button" role="tab" aria-selected="false" aria-controls="tl-panel-3" tabindex="-1"><span>03</span><strong>Build</strong></button>
+   <button class="tl-tab" id="tl-tab-4" type="button" role="tab" aria-selected="false" aria-controls="tl-panel-4" tabindex="-1"><span>04</span><strong>Improve</strong></button>
+  </div>
+  <div class="tl-panels" aria-live="polite">
+   <article class="tl-panel" id="tl-panel-1" role="tabpanel" aria-labelledby="tl-tab-1"><div><h3>Pay attention before proposing answers.</h3><p>Debate teaches me to examine claims and evidence. Product thinking pushes me to notice friction in everyday workflows. Both begin with listening and observation.</p></div><div class="tl-foot"><span>01 / OBSERVATION</span><a href="#aadarsh">My approach ↗</a></div></article>
+   <article class="tl-panel" id="tl-panel-2" role="tabpanel" aria-labelledby="tl-tab-2" hidden><div><h3>Find the actual problem underneath the obvious one.</h3><p>I try to separate assumptions from facts, identify who experiences the problem, and ask what a useful outcome would look like. A clever solution to the wrong problem is still the wrong solution.</p></div><div class="tl-foot"><span>02 / FRAMING</span><a href="#work">Selected interests ↗</a></div></article>
+   <article class="tl-panel" id="tl-panel-3" role="tabpanel" aria-labelledby="tl-tab-3" hidden><div><h3>Make the idea tangible.</h3><p>That can mean a debate case, a video, a small web experience, a robotics experiment or an early product prototype. I value something that can be examined over an idea that only sounds impressive.</p></div><div class="tl-foot"><span>03 / EXECUTION</span><a href="#latest-projects">Recent projects ↗</a></div></article>
+   <article class="tl-panel" id="tl-panel-4" role="tabpanel" aria-labelledby="tl-tab-4" hidden><div><h3>Let evidence change the next version.</h3><p>I am still learning to test more carefully, explain decisions clearly and improve the details. Progress means finding what is weak and doing the work to make it better.</p></div><div class="tl-foot"><span>04 / ITERATION</span><a href="#contact">Start a conversation ↗</a></div></article>
+  </div>
+ </div>`;
+work.insertAdjacentElement('afterend',section);
+const tabs=[...section.querySelectorAll('[role="tab"]')],panels=[...section.querySelectorAll('[role="tabpanel"]')];
+function activate(index,focus){tabs.forEach((tab,i)=>{const active=i===index;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panels[i].hidden=!active});if(focus)tabs[index].focus()}
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(index,false));tab.addEventListener('keydown',e=>{let next=index;if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(index+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(index-1+tabs.length)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();activate(next,true)})});
+})();
+</script>
 </body></html>
