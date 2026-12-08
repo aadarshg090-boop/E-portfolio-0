@@ -145,9 +145,39 @@ footer{color:#a0b0c3}
 @media(max-width:780px){#skyScene .cloud{width:80vw;height:36vw;filter:blur(24px)}.hero:before{inset:0;border-radius:22px}.portrait-frame{transform:none}.stats{padding:20px 8px}}
 @media(prefers-reduced-motion:reduce){#skyScene .skywash,#skyScene .sunbeam,#skyScene .cloud,#skyScene .star,.orb{animation:none!important}}
 
+</style><style id="cinematic-laptop-experience">
+#cinematicIntro{height:190svh;position:relative;margin:0 calc(50% - 50vw);background:#070b11;color:#f1f3f5;z-index:3}
+.cinema-sticky{height:100svh;position:sticky;top:0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 65%,#15202c 0%,#090d13 54%,#06090e 100%)}
+#laptopScene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cinema-copy{position:absolute;top:10%;left:8%;z-index:2;pointer-events:none;transition:opacity .3s}
+.cinema-eyebrow,.cinema-screen-copy>span,.cinema-screen-copy small,.cinema-hint{font:500 10px 'DM Mono',monospace;letter-spacing:.22em;color:#a6d8c2}
+.cinema-copy h1{font:500 clamp(34px,5.7vw,76px)/1.02 'Manrope',sans-serif;letter-spacing:-.065em;margin:18px 0;color:#f1f3f5}
+.cinema-copy h1 em{font-family:'Playfair Display',serif;font-weight:500;color:#a6d8c2}
+.cinema-copy p{font:11px 'DM Mono',monospace;letter-spacing:.15em;color:#a8b2bf;text-transform:uppercase}
+.cinema-scroll-line{display:block;width:1px;height:44px;background:linear-gradient(#a6d8c2,transparent);margin-top:20px}
+.cinema-screen-copy{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none;white-space:nowrap}
+.cinema-screen-copy strong{display:block;font:800 clamp(42px,8vw,100px)/.86 'Manrope',sans-serif;letter-spacing:-.09em;color:#f1f3f5;margin:18px 0}
+.cinema-screen-copy strong span{color:#a6d8c2}
+.cinema-screen-copy small{font-size:9px;color:#a8b2bf}
+.cinema-hint{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;white-space:nowrap}
+.cinema-hint span{font-size:18px;color:#f1f3f5;animation:cinemaArrow 1.4s ease-in-out infinite}
+@keyframes cinemaArrow{50%{transform:translateY(5px)}}
+body.cinema-active .wrap{opacity:0;pointer-events:none}
+body.cinema-passed .wrap{opacity:1;pointer-events:auto}
+.wrap{transition:opacity .45s ease}
+@media(max-width:700px){#cinematicIntro{height:155svh}.cinema-copy{top:9%;left:7%}.cinema-copy h1{font-size:clamp(35px,10vw,54px)}.cinema-hint{bottom:5%}.cinema-screen-copy strong{font-size:clamp(42px,13vw,72px)}}
+@media(prefers-reduced-motion:reduce){#cinematicIntro{height:auto;min-height:100svh}.cinema-sticky{position:relative;height:100svh}.cinema-copy{top:12%}.cinema-scroll-line,.cinema-hint span{animation:none}}
 </style></head><body>
 <div id="skyScene" aria-hidden="true"><div class="skywash"></div><div class="sunbeam"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="stars"></div><div class="horizon"></div><div class="moon"></div><div class="night-aura"></div><div class="aurora-ribbon"></div></div>
-<div id="progress"></div><div id="sectionTransition" aria-hidden="true"></div><div id="glow"></div><div class="wrap">
+<div id="progress"></div><div id="sectionTransition" aria-hidden="true"></div><div id="glow"></div><section id="cinematicIntro" aria-label="A cinematic introduction to Aadarsh's portfolio">
+  <div class="cinema-sticky">
+    <canvas id="laptopScene" aria-hidden="true"></canvas>
+    <div class="cinema-copy"><span class="cinema-eyebrow">A PERSONAL PORTFOLIO</span><h1>Every journey<br><em>starts somewhere.</em></h1><p>Scroll to enter.</p><span class="cinema-scroll-line"></span></div>
+    <div class="cinema-screen-copy"><span>IDEAS INTO ACTION</span><strong>AADARSH<br>GUPTA<span>.</span></strong><small>STUDENT · BUILDER · DEBATER</small></div>
+    <div class="cinema-hint">SCROLL TO EXPLORE <span>↓</span></div>
+  </div>
+</section>
+<div class="wrap">
 <nav><a class="brand" href="#top"><span class="mark">A</span>AADARSH<span style="color:var(--green)">.</span></a><div class="links"><a href="#work">Work</a><a href="#aadarsh">Aadarsh</a><a href="#why-i">Why I</a><a href="#about">About</a><a href="#achievements">Achievements</a><a href="#mediaVault">Certificates</a><a class="pill" href="#contact">Connect ↗</a></div></nav>
 <main id="top">
 <section class="hero">
@@ -1626,4 +1656,60 @@ body:before{opacity:0!important;display:none!important}
 @media(prefers-reduced-motion:reduce){body{background-attachment:scroll!important}}
 </style>
 
-</body></html>
+<script type="module" id="cinematic-laptop-engine">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+(()=>{
+ const stage=document.getElementById('cinematicIntro'),canvas=document.getElementById('laptopScene');
+ if(!stage||!canvas)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ const scene=new THREE.Scene();scene.background=null;
+ const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,2.2,10.5);
+ scene.add(new THREE.HemisphereLight(0xc9e4ff,0x111722,2.0));
+ const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-4,7,6);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9bdcc5,2.4);rim.position.set(5,3,-4);scene.add(rim);
+ const laptop=new THREE.Group();scene.add(laptop);
+ const metal=new THREE.MeshStandardMaterial({color:0x8e9aa7,metalness:.88,roughness:.27});
+ const edge=new THREE.MeshStandardMaterial({color:0x46515e,metalness:.92,roughness:.24});
+ const dark=new THREE.MeshStandardMaterial({color:0x101722,metalness:.35,roughness:.38});
+ const base=new THREE.Mesh(new THREE.BoxGeometry(5.9,.18,3.75),metal);base.position.y=0;base.castShadow=true;laptop.add(base);
+ const underside=new THREE.Mesh(new THREE.BoxGeometry(5.75,.035,3.62),edge);underside.position.y=-.105;laptop.add(underside);
+ const track=new THREE.Mesh(new THREE.BoxGeometry(1.35,.012,.82),edge);track.position.set(0,.097,1.12);laptop.add(track);
+ const keyboard=new THREE.Mesh(new THREE.BoxGeometry(4.7,.025,1.48),dark);keyboard.position.set(0,.105,-.48);laptop.add(keyboard);
+ const keys=new THREE.Group();const keyMat=new THREE.MeshStandardMaterial({color:0x64717e,metalness:.3,roughness:.48});
+ for(let r=0;r<5;r++)for(let c=0;c<14;c++){const k=new THREE.Mesh(new THREE.BoxGeometry(.255,.025,.19),keyMat);k.position.set(-2.02+c*.31,.13,-1.04+r*.27);keys.add(k)}
+ laptop.add(keys);
+ const hinge=new THREE.Group();hinge.position.set(0,.1,-1.78);laptop.add(hinge);
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(5.9,.13,3.78),metal);lid.position.set(0,1.88,0);hinge.add(lid);
+ const bezel=new THREE.Mesh(new THREE.BoxGeometry(5.68,.025,3.56),dark);bezel.position.set(0,1.88,.075);hinge.add(bezel);
+ const screenMat=new THREE.MeshBasicMaterial({color:0x0b121b});
+ const screen=new THREE.Mesh(new THREE.PlaneGeometry(5.48,3.34),screenMat);screen.rotation.x=-Math.PI/2;screen.position.set(0,1.88,.092);hinge.add(screen);
+ const texCanvas=document.createElement('canvas');texCanvas.width=1200;texCanvas.height=720;const ctx=texCanvas.getContext('2d');
+ const grad=ctx.createLinearGradient(0,0,1200,720);grad.addColorStop(0,'#101d2b');grad.addColorStop(1,'#080d14');ctx.fillStyle=grad;ctx.fillRect(0,0,1200,720);
+ ctx.strokeStyle='rgba(166,216,194,.28)';ctx.lineWidth=2;ctx.strokeRect(65,65,1070,590);
+ ctx.fillStyle='#a6d8c2';ctx.font='22px monospace';ctx.fillText('A PERSONAL PORTFOLIO',90,145);
+ ctx.fillStyle='#f1f3f5';ctx.font='bold 104px Arial';ctx.fillText('AADARSH',90,345);ctx.fillText('GUPTA.',90,455);
+ ctx.fillStyle='#a8b2bf';ctx.font='22px monospace';ctx.fillText('STUDENT  /  BUILDER  /  DEBATER',95,535);
+ const texture=new THREE.CanvasTexture(texCanvas);texture.colorSpace=THREE.SRGBColorSpace;
+ const display=new THREE.Mesh(new THREE.PlaneGeometry(5.48,3.34),new THREE.MeshBasicMaterial({map:texture}));display.rotation.x=-Math.PI/2;display.position.set(0,1.88,.105);hinge.add(display);
+ const logo=new THREE.Mesh(new THREE.CircleGeometry(.055,24),new THREE.MeshStandardMaterial({color:0xa6d8c2,metalness:.6,roughness:.3}));logo.position.set(0,1.88,1.96);hinge.add(logo);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshBasicMaterial({color:0x172330,transparent:true,opacity:.28}));floor.rotation.x=-Math.PI/2;floor.position.y=-.34;floor.scale.set(1.6,.8,1);scene.add(floor);
+ laptop.rotation.x=-.12;laptop.rotation.y=-.18;laptop.position.y=-.15;
+ let progress=0,raf=0;
+ function smooth(a,b,v){const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
+ function render(){const rect=stage.getBoundingClientRect();const span=stage.offsetHeight-innerHeight;progress=Math.max(0,Math.min(1,-rect.top/(span||1)));
+ const open=smooth(.08,.48,progress);hinge.rotation.x=-open*1.82;
+ const zoom=smooth(.53,.92,progress);camera.position.set(0,2.2-zoom*.35,10.5-zoom*4.5);camera.fov=34+zoom*9;camera.updateProjectionMatrix();
+ laptop.position.y=-.15+open*.05;laptop.rotation.y=-.18+zoom*.08;laptop.scale.setScalar(1+zoom*.2);
+ const copy=document.querySelector('.cinema-copy'),screenCopy=document.querySelector('.cinema-screen-copy'),hint=document.querySelector('.cinema-hint');
+ copy.style.opacity=String(1-smooth(.12,.34,progress));screenCopy.style.opacity=String(smooth(.58,.82,progress));hint.style.opacity=String(1-smooth(.75,.95,progress));
+ document.body.classList.toggle('cinema-active',progress<.985);document.body.classList.toggle('cinema-passed',progress>=.985);
+ renderer.render(scene,camera);raf=requestAnimationFrame(render)}
+ if(reduced){stage.style.height='100svh';camera.position.set(0,2.2,10.5);hinge.rotation.x=-1.45;document.querySelector('.cinema-copy p').textContent='Continue below to explore.';document.querySelector('.cinema-hint').style.display='none'}
+ render();
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else render()});
+})();
+</script></body></html>
