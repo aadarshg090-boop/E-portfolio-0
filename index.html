@@ -1613,4 +1613,17 @@ footer,footer span,footer a{color:#a8b2bf!important;border-color:var(--line)!imp
 }
 </style>
 
+
+<style id="remove-fog-atmosphere">
+/* Keep the midnight palette; remove ambient fog, haze and blur-based reveal effects. */
+body:after,#glow,#interactionGlow,#infinityAuraCanvas{display:none!important;opacity:0!important}
+#skyScene,.skywash,.night-aura,.aurora-ribbon,.horizon,.sunbeam{display:none!important}
+body{background-image:linear-gradient(180deg,#090d13 0%,#0b111a 52%,#090d13 100%)!important;background-attachment:scroll!important}
+body:before{opacity:0!important;display:none!important}
+.motion-reveal,[data-editorial-reveal]{filter:none!important}
+#sectionTransition{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lp-admin,#ytModal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){body{background-attachment:scroll!important}}
+</style>
+
 </body></html>
