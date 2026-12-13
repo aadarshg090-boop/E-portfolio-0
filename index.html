@@ -121,6 +121,7 @@ main,header,footer{position:relative;z-index:1}
 .milestone .m-number{font-variant-numeric:tabular-nums;text-shadow:0 0 0 rgba(128,178,255,0);transition:text-shadow .7s}
 .milestone.in-view .m-number{text-shadow:0 0 36px rgba(128,178,255,.2)}
 @media(max-width:850px){
+ .ventures{height:auto}.venture-pin{position:relative;top:auto;height:auto;min-height:100svh}
  #motionGrid{opacity:.16;background-size:54px 54px,54px 54px,100% 100%,100% 100%}
  .venture-pin{position:sticky;top:0}
  .venture-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:22px;scrollbar-width:none}
@@ -132,12 +133,19 @@ main,header,footer{position:relative;z-index:1}
  .timeline-section{height:260svh}
 }
 @media(prefers-reduced-motion:reduce){
+ .ventures{height:auto}.venture-pin{position:relative;top:auto;height:auto}.venture-track{overflow-x:auto;transform:none!important}
  #motionGrid{display:none}
  .project-card .project-visual{clip-path:none;transition:none}
  .project-card .project-copy h3,.project-card .project-copy p,.project-card .project-proof{opacity:1;transform:none;transition:none}
  .time-panel{clip-path:none;filter:none}
  .venture-card,.venture-card:nth-child(even){transform:none;transition:none}
 }
+
+/* Ensure reveal-state transforms preserve the rail's 3D depth */
+.motion-ready .venture-card.in-view{transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate3d(0,var(--scroll-depth,0px),0)}
+.motion-ready .venture-card.in-view:nth-child(even){transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate3d(0,calc(25px + var(--scroll-depth,0px)),0)}
+@media(max-width:850px){.venture-pin{position:relative;top:auto;height:auto}.venture-track{overflow-x:auto;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.venture-pin{position:relative;top:auto;height:auto}.venture-track{overflow-x:auto;transform:none!important}.motion-ready .venture-card.in-view,.motion-ready .venture-card.in-view:nth-child(even){transform:none}}
 </style></head><body>
 <div id="scrollProgress"><i></i></div><div id="motionGrid" aria-hidden="true"></div><canvas id="ambientCanvas" aria-hidden="true"></canvas><div id="cursorAura"></div><div id="cursorDot"></div><div id="loader"><div><div class="loader-count" id="loaderCount">00</div><div class="loader-line"><i></i></div><div class="mono" style="text-align:center">A PERSONAL PORTFOLIO / 2026</div></div></div>
 <header class="topbar"><a class="brand" href="#top">AADARSH<span>.</span></a><nav class="nav"><a href="#about">About</a><a href="#ventures">Ventures</a><a href="#milestones">Milestones</a><a href="#projects">Projects</a><a class="pill" href="#contact">Let's talk ↗</a></nav></header>
@@ -197,7 +205,7 @@ revealTargets.forEach(el=>revealObserver.observe(el));
 /* Fine-pointer cursor aura and magnetic interactions */
 const aura=document.getElementById('cursorAura'),dot=document.getElementById('cursorDot'),finePointer=matchMedia('(pointer:fine)').matches;
 if(finePointer&&!reduced){document.body.classList.add('cursor-active');let mx=innerWidth/2,my=innerHeight/2,ax=mx,ay=my;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform='translate3d('+(mx-2.5)+'px,'+(my-2.5)+'px,0)'} ,{passive:true});function cursorFrame(){ax+=(mx-ax)*.12;ay+=(my-ay)*.12;aura.style.left=ax+'px';aura.style.top=ay+'px';requestAnimationFrame(cursorFrame)}cursorFrame();
-document.querySelectorAll('.btn,.copy-btn,.venture-card,.project-card').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');if(el.matches('.btn,.venture-card')){const rx=(.5-y)*5,ry=(x-.5)*7;el.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-2px)'}});el.addEventListener('pointerleave',()=>{el.style.transform='';el.style.removeProperty('--mx');el.style.removeProperty('--my')})});
+document.querySelectorAll('.btn,.copy-btn,.venture-card,.project-card').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');if(el.matches('.btn')){el.style.setProperty('--magx',((e.clientX-r.left-r.width/2)*.08)+'px');el.style.setProperty('--magy',((e.clientY-r.top-r.height/2)*.08)+'px')}});el.addEventListener('pointerleave',()=>{el.style.transform='';el.style.removeProperty('--mx');el.style.removeProperty('--my')})});
 document.querySelectorAll('.btn,.copy-btn').forEach(el=>{el.addEventListener('pointermove',e=>{if(el.matches('.btn')){const r=el.getBoundingClientRect();el.style.setProperty('--magx',((e.clientX-r.left-r.width/2)*.08)+'px');el.style.setProperty('--magy',((e.clientY-r.top-r.height/2)*.08)+'px')}});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--magx');el.style.removeProperty('--magy')})});
 }
 
