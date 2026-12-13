@@ -130,7 +130,7 @@ function paintScrollProgress(){const max=document.documentElement.scrollHeight-i
 addEventListener('scroll',()=>{if(!scrollQueued){requestAnimationFrame(paintScrollProgress);scrollQueued=true}},{passive:true});paintScrollProgress();
 
 /* Reveal choreography */
-const revealTargets=document.querySelectorAll('.section-head,.manifesto-inner,.time-panel,.venture-card,.milestone,.skill-chip,.project-card,.contact-inner,footer');
+const revealTargets=document.querySelectorAll('.section-head,.manifesto-inner,.venture-card,.milestone,.skill-chip,.project-card,.contact-inner,footer');
 revealTargets.forEach((el,i)=>{el.classList.add('reveal');if(el.matches('.project-card'))el.dataset.reveal=i%2?'right':'left';else if(el.matches('.venture-card'))el.dataset.reveal='scale'});
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
 revealTargets.forEach(el=>revealObserver.observe(el));
