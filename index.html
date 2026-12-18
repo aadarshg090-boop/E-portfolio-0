@@ -1838,16 +1838,15 @@ function casesTick(t){
   /* side dots */
   const inCases = y + vh * .5 > b.top && y + vh * .5 < b.top + b.h;
   if (inCases !== dotsOn) { dotsOn = inCases; pdots.classList.toggle('show', inCases); }
+  const idx = inCases ? clamp(Math.floor((y + vh * .5 - b.top) / vh), 0, n - 1) : -1;
   if (inCases) {
-    const idx = clamp(Math.floor((y + vh * .5 - b.top) / vh), 0, n - 1);
     if (idx !== cIdx) { cIdx = idx; pdotBtns.forEach((d, i) => { d.classList.toggle('on', i === idx); if (i === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); }
   }
   cases.forEach((s, i) => {
     const top = b.top + i * vh;
     const pe = clamp((y + vh - top) / vh), pc = i < n - 1 ? clamp((y - top) / vh) : 0;
     const live = pe > 0 && pc < 1;
-    setVideo(s, pe > .3 && pc < .6);
-    if (y + vh * 2 > top && !s.loaded && !playerOpen) { s.loaded = true; s.vid.preload = 'auto'; s.vid.src = s.vid.dataset.src; }
+    setVideo(s, inCases && idx === i);
     if (!live) return;
     const k = clamp(pe / .8), ek = 1 - Math.pow(1 - k, 3);
     s.body.style.transform = 'translate3d(0,' + ((1 - pe) * 16).toFixed(2) + 'vh,0)';
